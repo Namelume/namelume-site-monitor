@@ -1,0 +1,51 @@
+appId: in.namelume.sitemonitor
+productName: Namelume Site Monitor
+copyright: Copyright © 2026 Namelume
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**
+  - package.json
+  - '!node_modules'
+extraFiles:
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: dist/THIRD-PARTY-LICENSES.txt
+    to: THIRD-PARTY-LICENSES.txt
+electronLanguages:
+  - en-US
+  - en-GB
+publish: null
+
+# Turn off parts of Electron that the app does not use.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch: x64
+    - target: zip
+      arch: x64
+  artifactName: Namelume-Site-Monitor-Portable-${version}.${ext}
+
+nsis:
+  # The user chooses the folder, and needs no administrator password.
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  # Uninstalling keeps the user's list of websites.
+  deleteAppDataOnUninstall: false
+  artifactName: Namelume-Site-Monitor-Setup-${version}.${ext}
+  uninstallDisplayName: Namelume Site Monitor
+
+# The older tool set needs special rights on Windows to unpack.
+toolsets:
+  winCodeSign: 1.1.0

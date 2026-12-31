@@ -1,0 +1,476 @@
+:root {
+  --navy: #0f1b33;
+  --teal: #00a8a8;
+  --teal-dark: #007575;
+  --paper: #f6f5f1;
+  --line: #dcdad2;
+  --muted: #5b6270;
+  --red: #b3261e;
+  --yellow: #8a5a00;
+  --green: #1c6b3c;
+  --grey: #5b6270;
+  font:
+    14px/1.45 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: var(--navy);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Buttons and fields */
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--teal-dark);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.primary {
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
+  color: #fff;
+}
+
+.danger {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.on-dark {
+  border-color: #4a5775;
+  background: transparent;
+  color: #fff;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--teal-dark);
+  text-decoration: underline;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #b9b7ae;
+  border-radius: 6px;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Top bar */
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--navy);
+  color: #fff;
+}
+
+h1 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.progress {
+  flex: 1;
+  padding-left: 10px;
+  color: #b9e6e6;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: #fdf1d3;
+  overflow-wrap: anywhere;
+}
+
+/* List */
+main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.empty {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.empty p {
+  max-width: 420px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+}
+
+.toolbar input {
+  width: 250px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filters button {
+  padding: 5px 12px;
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+
+.table-scroll {
+  flex: 1;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  padding: 0;
+  background: #fff;
+  box-shadow: inset 0 -1px var(--line);
+  text-align: left;
+}
+
+th button {
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+td {
+  height: 50px;
+  padding: 5px 12px;
+  border-bottom: 1px solid #eceae4;
+}
+
+th:first-child button,
+td:first-child {
+  padding-left: 20px;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: #faf9f6;
+}
+
+tbody tr.selected {
+  background: #e3f4f4;
+}
+
+td small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.domain {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+}
+
+.label {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.nothing {
+  padding: 40px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Status colours. A word always goes with the colour. */
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+
+.dot.red {
+  background: #d93025;
+}
+.dot.yellow {
+  background: #f0b400;
+}
+.dot.green {
+  background: #2e9e5b;
+}
+.dot.grey {
+  background: #9298a3;
+}
+.dot.none {
+  border: 1.5px solid #9298a3;
+}
+
+.status,
+.word {
+  font-weight: 600;
+}
+.status.none {
+  color: var(--muted);
+  font-weight: 400;
+}
+.status.red,
+.word.red {
+  color: var(--red);
+}
+.status.yellow,
+.word.yellow {
+  color: var(--yellow);
+}
+.status.green,
+.word.green {
+  color: var(--green);
+}
+.status.grey,
+.word.grey {
+  color: var(--grey);
+}
+
+/* Details */
+
+/* The panel shows these two, so the table can keep the four checks in view. */
+.with-details :is(.column-label, .column-checked) {
+  display: none;
+}
+
+aside {
+  flex-shrink: 0;
+  width: 360px;
+  padding: 16px 20px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.aside-title {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aside-title button {
+  padding: 2px 8px;
+  border: 0;
+}
+
+aside h2 {
+  font-size: 18px;
+}
+
+.note {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.actions.end {
+  justify-content: flex-end;
+  margin: 18px 0 0;
+}
+
+.check {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.check h3 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.check dl div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.check dt {
+  color: var(--muted);
+}
+
+/* Dialogs */
+dialog {
+  width: 520px;
+  max-height: 88vh;
+  padding: 22px 24px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  box-shadow: 0 12px 40px rgb(15 27 51 / 30%);
+}
+
+dialog::backdrop {
+  background: rgb(15 27 51 / 45%);
+}
+
+dialog h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+dialog h3 {
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+form input,
+form textarea {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.problem {
+  min-height: 20px;
+  color: var(--red);
+}
+
+.help {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px 12px;
+}
+
+.help dt {
+  font-weight: 600;
+}
+
+.skipped {
+  max-height: 260px;
+  margin: 0;
+  padding-left: 18px;
+  overflow-y: auto;
+}
+
+.skipped li {
+  margin-bottom: 6px;
+}
+
+.skipped,
+.path {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,21 @@
+domain,label,note
+wikipedia.org,Sample 1,
+php.net,Sample 2,
+nodejs.org,Sample 3,
+google.in,Sample 4,An .in domain
+google.co.in,Sample 5,A .co.in domain
+irctc.co.in,"Sample 6, with a comma",
+not a domain,Bad line 1,Spaces are not allowed
+github.io,Sample 7,An .io domain
+google.co,Sample 8,A .co domain
+abc.xyz,Sample 9,An .xyz domain
+nic.online,Sample 10,An .online domain
+www.wikipedia.org,Bad line 2,This one is already in the list
+nic.store,Sample 11,A .store domain
+nic.shop,Sample 12,A .shop domain
+cash.app,Sample 13,An .app domain
+mozilla.org,மாதிரி 14,A label in Tamil
+info@example.com,Bad line 3,An email address
+https://wordpress.org/download/,Sample 15,A full web address
+python.org,Sample 16,
+github.com,Sample 17,
