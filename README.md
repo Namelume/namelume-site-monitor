@@ -12,7 +12,7 @@ You need Windows 10 or 11 (64-bit).
 
 1. Open this project's **Releases** page on GitHub.
 2. Download the file that starts with `Namelume-Site-Monitor-Setup`.
-3. Open it and follow the steps. You can choose the folder.
+3. Open it and follow the steps. Keep **Only for me** selected. You can choose the folder.
 
 If you do not want to install anything, download `Namelume-Site-Monitor-Portable` instead. Unzip the whole folder, then open `Namelume Site Monitor.exe` inside it.
 
@@ -21,7 +21,8 @@ If you do not want to install anything, download `Namelume-Site-Monitor-Portable
 Windows may show a blue box with the words "Windows protected your PC". This happens because the app does not have a paid signing certificate yet. It does not mean that Windows found a virus.
 
 1. Make sure you downloaded the file from this project's Releases page, and nowhere else.
-2. Click **More info**, then **Run anyway**.
+2. Click the small words **More info**. At first you see only a "Don't run" button.
+3. Now a **Run anyway** button appears. Click it.
 
 If you are not sure where the file came from, do not run it. If Windows blocks the app and offers no "Run anyway", please leave that protection on.
 
