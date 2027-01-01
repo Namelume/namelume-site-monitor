@@ -1,6 +1,10 @@
 # Namelume Site Monitor
 
-A small Windows app that watches many websites at once. It warns you before a domain expires, before an SSL certificate ends, when DNS stops pointing to a server, or when a site goes down.
+[![Latest version](https://img.shields.io/github/v/release/Namelume/namelume-site-monitor?label=version&color=007575)](https://github.com/Namelume/namelume-site-monitor/releases/latest)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-007575)](LICENSE)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0F1B33)
+
+A domain expiry checker and website uptime monitor for Windows, in one small app. It watches many websites at once. It warns you before a domain expires, before an SSL certificate expires, when DNS stops pointing to a server, or when a site goes down.
 
 It is made for freelancers, web designers and small agencies who look after client websites. It is free and open source, and it needs no account.
 
@@ -10,7 +14,7 @@ It is made for freelancers, web designers and small agencies who look after clie
 
 You need Windows 10 or 11 (64-bit).
 
-1. Open this project's **Releases** page on GitHub.
+1. Open the [download page](https://github.com/Namelume/namelume-site-monitor/releases/latest).
 2. Download the file that starts with `Namelume-Site-Monitor-Setup`.
 3. Open it and follow the steps. Keep **Only for me** selected. You can choose the folder.
 
@@ -20,7 +24,7 @@ If you do not want to install anything, download `Namelume-Site-Monitor-Portable
 
 Windows may show a blue box with the words "Windows protected your PC". This happens because the app does not have a paid signing certificate yet. It does not mean that Windows found a virus.
 
-1. Make sure you downloaded the file from this project's Releases page, and nowhere else.
+1. Make sure you downloaded the file from this project's [Releases page](https://github.com/Namelume/namelume-site-monitor/releases), and nowhere else.
 2. Click the small words **More info**. At first you see only a "Don't run" button.
 3. Now a **Run anyway** button appears. Click it.
 
@@ -60,6 +64,10 @@ The code it shows must be the same as the one in `SHA256SUMS.txt`. Capital lette
 
 **Export:** save your list with the latest results as a CSV file.
 
+## Which domain endings work
+
+We tested domain expiry dates with .com, .net, .org, .in, .co.in, .io, .co, .xyz, .online, .store, .shop and .app. Many other endings work too. Some registries do not publish the date, and then the app shows grey for it. The SSL, DNS and up/down checks do not depend on the ending.
+
 ## What the words mean
 
 - **Domain expiry:** the date a domain registration ends. If it is not renewed, the website and email stop working.
@@ -69,6 +77,7 @@ The code it shows must be the same as the one in `SHA256SUMS.txt`. Capital lette
 
 ## Limits
 
+- The app checks once a day, and only while it is open. If you need checks every few minutes, use an online service.
 - Some registries do not publish expiry dates. The app shows grey for those domains.
 - Some websites block automatic checks. The app shows grey for those too.
 - Some registries add a year on the expiry day, before anyone has paid. Always confirm a renewal with your domain provider.
@@ -76,6 +85,12 @@ The code it shows must be the same as the one in `SHA256SUMS.txt`. Capital lette
 ## Privacy
 
 No tracking, no analytics and no accounts. Your list stays on your computer. See [PRIVACY.md](PRIVACY.md).
+
+## Found a problem?
+
+Please [open an issue](https://github.com/Namelume/namelume-site-monitor/issues). Say what you did, what you expected and what happened. Issues are public, so leave out your clients' names and websites.
+
+For a security problem, please follow [SECURITY.md](SECURITY.md) instead.
 
 ## Uninstall it
 
